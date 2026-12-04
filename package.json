@@ -1,0 +1,18 @@
+{
+  "name": "yearbook-proof-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《滨江年鉴》编辑部版面校样核对系统：Vue3 + Element Plus + Node + SQLite 本地模拟服务",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix web",
+    "seed": "npm run seed --prefix server",
+    "server": "npm start --prefix server",
+    "dev:web": "npm run dev --prefix web",
+    "build:web": "npm run build --prefix web",
+    "start": "npm run build:web && npm start --prefix server"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

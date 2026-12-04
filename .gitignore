@@ -16,3 +16,14 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本地 SQLite 数据与运行日志
+server/data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# E2E 截图与临时产物
+tools/e2e/shots/
+tools/e2e/package-lock.json

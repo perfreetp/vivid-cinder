@@ -1,0 +1,16 @@
+{
+  "name": "yearbook-proof-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "年鉴版面校样核对系统本地模拟接口服务（Node + 内置 SQLite）",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "seed": "node src/seed.js",
+    "seed:force": "node src/seed.js --force"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
