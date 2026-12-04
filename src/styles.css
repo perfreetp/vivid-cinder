@@ -1,0 +1,122 @@
+/* ===== 甘特图 ===== */
+.gantt-wrap { display: flex; flex-direction: column; height: 100%; background: #fff; }
+.gantt-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: '6px 12px'; border-bottom: 1px solid #f0f0f0; padding: 6px 12px;
+}
+.gantt-zoom-label { color: #666; font-size: 12px; white-space: nowrap; }
+.gantt-legend { font-size: 12px; color: #666; display: inline-flex; align-items: center; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin: 0 4px 0 4px; }
+
+.gantt-body { flex: 1; display: flex; min-height: 0; }
+.gantt-left { border-right: 1px solid #e8e8e8; display: flex; flex-direction: column; flex-shrink: 0; }
+.gantt-left-header {
+  display: flex; align-items: center; padding: 0 12px;
+  font-weight: 600; font-size: 12px; color: #555;
+  background: #fafafa; border-bottom: 1px solid #f0f0f0;
+}
+.gantt-left-scroll { overflow: hidden; }
+.gantt-left-row {
+  border-bottom: 1px solid #f5f5f5; padding: 4px 10px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: #fff;
+}
+.gantt-station-name { font-size: 12.5px; font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt-station-meta { font-size: 11px; color: #999; }
+
+.gantt-scroll { flex: 1; overflow: auto; position: relative; }
+.gantt-header {
+  position: sticky; top: 0; z-index: 6; background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+}
+.gantt-header-cell {
+  position: absolute; top: 0; height: 100%;
+  border-right: 1px solid #f0f0f0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 11px; line-height: 1.25;
+}
+.gantt-header-cell em { font-style: normal; color: #aaa; font-size: 10px; }
+
+.gantt-grid { position: absolute; left: 0; }
+.gantt-today {
+  position: absolute; top: 0; width: 2px; background: #ff4d4f;
+  z-index: 4; opacity: .55;
+}
+.gantt-svg { position: absolute; left: 0; z-index: 3; pointer-events: none; }
+.gantt-dep-path {
+  fill: none; stroke: #8c8c8c; stroke-width: 1.4;
+}
+.gantt-dep-path.linking { stroke: #1677ff; stroke-dasharray: 5 4; stroke-width: 2; }
+
+.gantt-rows { position: absolute; left: 0; z-index: 5; }
+.gantt-bar {
+  position: absolute; border-radius: 4px;
+  display: flex; align-items: center;
+  padding: 0 10px 0 8px;
+  user-select: none; touch-action: none;
+  transition: box-shadow .12s;
+}
+.gantt-bar:hover { filter: brightness(1.08); }
+.gantt-bar-text {
+  font-size: 11px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; pointer-events: none; flex: 1;
+}
+.gantt-status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  position: absolute; top: 3px; right: 4px;
+  border: 1px solid rgba(255,255,255,.7);
+}
+.gantt-resize-handle {
+  position: absolute; right: 0; top: 0; width: 8px; height: 100%;
+  cursor: ew-resize; z-index: 2;
+}
+.gantt-resize-handle::after {
+  content: ''; position: absolute; right: 2px; top: 25%;
+  width: 2px; height: 50%; background: rgba(255,255,255,.75); border-radius: 1px;
+}
+.gantt-anchor {
+  position: absolute; right: -7px; top: 50%; transform: translateY(-50%);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: #fff; border: 2px solid #1677ff;
+  cursor: crosshair; z-index: 3;
+}
+.gantt-anchor:hover { background: #1677ff; }
+
+.gantt-drag-tip {
+  position: fixed; z-index: 50;
+  background: rgba(0,0,0,.82); color: #fff;
+  padding: 6px 12px; border-radius: 6px; font-size: 12px;
+  pointer-events: none; max-width: 360px;
+}
+.gantt-drag-tip em { font-style: normal; color: #ccc; }
+.gantt-drag-tip em.warn { color: #ff7875; }
+
+/* ===== 冲突清单 ===== */
+.conflict-card {
+  border: 1px solid #ffccc7; background: #fff2f0;
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+}
+.conflict-card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.conflict-cap { font-size: 12px; color: #ad4e00; margin: 4px 0; }
+.conflict-task-list { margin: 6px 0 0; padding-left: 0; list-style: none; }
+.conflict-task-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border-radius: 4px; padding: 2px 8px; margin-bottom: 4px;
+  font-size: 12.5px;
+}
+
+/* ===== 核对页标黄 / 缺失 ===== */
+.cell-warn {
+  display: inline-block; min-width: 100%;
+  background: #fffbe6; padding: 2px 6px; border-radius: 3px;
+  font-weight: 600; color: #ad6800;
+}
+.cell-missing { color: #bfbfbf; font-style: italic; }
+.ant-table-row.row-warn > td { background: #fffef5 !important; }
+.ant-table-row.row-incomplete > td { background: #fafafa !important; }
+
+/* 滚动条细一点 */
+.gantt-scroll::-webkit-scrollbar, .ant-table-body::-webkit-scrollbar { height: 10px; width: 10px; }
+.gantt-scroll::-webkit-scrollbar-thumb, .ant-table-body::-webkit-scrollbar-thumb {
+  background: #d9d9d9; border-radius: 5px;
+}
