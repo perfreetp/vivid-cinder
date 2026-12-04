@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-mode="light" data-brand="cinnabar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="面向中医馆与博物馆宣教部门的二十四节气中医药养生内容编排系统" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
+    <title>节气养生内容编排系统 · 中医药宣教工作台</title>
+    <script>
+      // 主题预载：首次绘制前恢复工作室主题，避免亮/暗切换时白闪
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('tcm-studio-theme')
+          if (raw) {
+            var t = JSON.parse(raw)
+            var el = document.documentElement
+            if (t.mode === 'light' || t.mode === 'dark') el.setAttribute('data-theme-mode', t.mode)
+            if (t.brand) el.setAttribute('data-brand', t.brand)
+          }
+        } catch (e) { /* 忽略隐私模式等异常 */ }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

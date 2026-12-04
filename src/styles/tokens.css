@@ -1,0 +1,193 @@
+/* ============================================================
+   中医药节气养生内容编排系统 · 统一设计令牌
+   间距 / 字号 / 圆角 / 描边 / 阴影 / 主题色全部由变量管理
+   主题切换只替换颜色令牌，尺度令牌恒定 → 不产生布局跳动
+   ============================================================ */
+
+:root {
+  /* ---------- 间距尺度（4px 基准） ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 40px;
+  --sp-8: 56px;
+  --sp-9: 72px;
+
+  /* ---------- 字号尺度 ---------- */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-3xl: 42px;
+  --fs-hero: clamp(30px, 4.6vw, 52px);
+
+  /* ---------- 圆角尺度 ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ---------- 描边 ---------- */
+  --bw: 1px;
+  --bw-strong: 2px;
+
+  /* ---------- 字体族 ---------- */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 260ms;
+
+  /* ---------- 阴影（颜色随主题） ---------- */
+  --shadow-color: 74, 58, 32;
+  --shadow-card: 0 1px 2px rgba(var(--shadow-color), 0.06), 0 10px 30px -14px rgba(var(--shadow-color), 0.22);
+  --shadow-pop: 0 24px 60px -20px rgba(var(--shadow-color), 0.38);
+  --shadow-focus: 0 0 0 3px var(--c-brand-soft, rgba(178, 58, 48, 0.16));
+
+  /* ---------- 亮色（宣纸）语义色 · 默认 ---------- */
+  --c-bg: #f5efe2;
+  --c-bg-deep: #ece2cc;
+  --c-surface: #fffdf7;
+  --c-surface-2: #f1e8d4;
+  --c-surface-3: #e6dabf;
+  --c-ink: #2a241b;
+  --c-ink-2: #574d3c;
+  --c-ink-3: #8a7d63;
+  --c-line: #e0d5bc;
+  --c-line-strong: #cabb9c;
+  --c-gold: #a8812f;
+  --c-jade: #3e7c6b;
+  --c-danger: #b23a30;
+  --c-success: #4c7a57;
+  --c-warning: #b07a2b;
+  --c-info: #34507a;
+  --c-overlay: rgba(42, 36, 27, 0.42);
+  color-scheme: light;
+}
+
+/* ---------- 亮色模式（显式，供内容根作用域使用） ---------- */
+[data-theme-mode="light"] {
+  --c-bg: #f5efe2;
+  --c-bg-deep: #ece2cc;
+  --c-surface: #fffdf7;
+  --c-surface-2: #f1e8d4;
+  --c-surface-3: #e6dabf;
+  --c-ink: #2a241b;
+  --c-ink-2: #574d3c;
+  --c-ink-3: #8a7d63;
+  --c-line: #e0d5bc;
+  --c-line-strong: #cabb9c;
+  --c-gold: #a8812f;
+  --c-jade: #3e7c6b;
+  --c-danger: #b23a30;
+  --c-success: #4c7a57;
+  --c-warning: #b07a2b;
+  --c-info: #34507a;
+  --c-overlay: rgba(42, 36, 27, 0.42);
+  --shadow-color: 74, 58, 32;
+  --shadow-card: 0 1px 2px rgba(var(--shadow-color), 0.06), 0 10px 30px -14px rgba(var(--shadow-color), 0.22);
+  --shadow-pop: 0 24px 60px -20px rgba(var(--shadow-color), 0.38);
+  color-scheme: light;
+}
+
+/* ---------- 暗色模式（松烟墨） ---------- */
+[data-theme-mode="dark"] {
+  --c-bg: #14120c;
+  --c-bg-deep: #0e0c08;
+  --c-surface: #1e1a12;
+  --c-surface-2: #272216;
+  --c-surface-3: #332c1c;
+  --c-ink: #ede4d0;
+  --c-ink-2: #bfb298;
+  --c-ink-3: #8d8166;
+  --c-line: #38311f;
+  --c-line-strong: #4d442c;
+  --c-gold: #d0a85a;
+  --c-jade: #7fc4b2;
+  --c-danger: #e07a6c;
+  --c-success: #86c09a;
+  --c-warning: #d8a85c;
+  --c-info: #8fa9d6;
+  --c-overlay: rgba(0, 0, 0, 0.62);
+  --shadow-color: 0, 0, 0;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -14px rgba(0, 0, 0, 0.72);
+  --shadow-pop: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+  color-scheme: dark;
+}
+
+/* ---------- 品牌主色（亮色下的标准色） ---------- */
+[data-brand="cinnabar"] {
+  --c-brand: #b23a30;
+  --c-brand-deep: #8c2a23;
+  --c-brand-soft: rgba(178, 58, 48, 0.1);
+  --c-on-brand: #fff8ee;
+  --brand-swatch: #b23a30;
+}
+[data-brand="celadon"] {
+  --c-brand: #2e7d6b;
+  --c-brand-deep: #1e5a4c;
+  --c-brand-soft: rgba(46, 125, 107, 0.12);
+  --c-on-brand: #f1fbf7;
+  --brand-swatch: #2e7d6b;
+}
+[data-brand="ochre"] {
+  --c-brand: #96682c;
+  --c-brand-deep: #714e1d;
+  --c-brand-soft: rgba(150, 104, 44, 0.12);
+  --c-on-brand: #fff8ec;
+  --brand-swatch: #96682c;
+}
+[data-brand="indigo"] {
+  --c-brand: #33507c;
+  --c-brand-deep: #233a5e;
+  --c-brand-soft: rgba(51, 80, 124, 0.12);
+  --c-on-brand: #f3f7fd;
+  --brand-swatch: #33507c;
+}
+
+/* ---------- 暗色下品牌主色提亮，保证对比度 ---------- */
+[data-theme-mode="dark"][data-brand="cinnabar"] {
+  --c-brand: #e07a6c;
+  --c-brand-deep: #eea397;
+  --c-brand-soft: rgba(224, 122, 108, 0.16);
+  --c-on-brand: #20130d;
+}
+[data-theme-mode="dark"][data-brand="celadon"] {
+  --c-brand: #6fc3b0;
+  --c-brand-deep: #9ad8c9;
+  --c-brand-soft: rgba(111, 195, 176, 0.16);
+  --c-on-brand: #0c1a16;
+}
+[data-theme-mode="dark"][data-brand="ochre"] {
+  --c-brand: #d2a45e;
+  --c-brand-deep: #e6c489;
+  --c-brand-soft: rgba(210, 164, 94, 0.16);
+  --c-on-brand: #22180a;
+}
+[data-theme-mode="dark"][data-brand="indigo"] {
+  --c-brand: #8fa9d6;
+  --c-brand-deep: #b4c6e6;
+  --c-brand-soft: rgba(143, 169, 214, 0.16);
+  --c-on-brand: #0e1626;
+}
+
+/* 主题切换时只过渡颜色，不动尺寸 → 无布局跳动 */
+@media (prefers-reduced-motion: no-preference) {
+  .themed,
+  .content-page,
+  .content-page * {
+    transition-property: background-color, border-color, color, box-shadow, fill, stroke;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+  }
+}

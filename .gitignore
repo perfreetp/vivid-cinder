@@ -16,3 +16,9 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+server/runtime/
+server/output/
+ui-shots/
+npm-install.log
+dist/
+*.local

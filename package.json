@@ -1,0 +1,26 @@
+{
+  "name": "tcm-solar-content-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中医药馆与博物馆宣教部门 · 二十四节气养生内容编排系统",
+  "scripts": {
+    "dev": "vite",
+    "mock": "node server/mock-server.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "smoke": "node scripts/smoke-flow.mjs",
+    "ui:check": "node scripts/ui-check.mjs",
+    "favicon": "node scripts/gen-favicon.mjs"
+  },
+  "dependencies": {
+    "pinia": "^3.0.3",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "puppeteer-core": "^23.11.1",
+    "vite": "^7.1.3"
+  }
+}
