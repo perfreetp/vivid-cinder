@@ -1,0 +1,11 @@
+{
+  "name": "phototherapy-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "光疗中心排程系统 - 本地模拟接口服务 (node:http + node:sqlite, 零依赖)",
+  "scripts": {
+    "start": "node index.js",
+    "seed": "node seed.js --force"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "phototherapy-scheduler",
+  "private": true,
+  "version": "0.1.0",
+  "description": "皮肤科光疗中心 · 患者光疗疗程排程与执行记录系统",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "dev": "node dev.mjs",
+    "dev:server": "npm --prefix server start",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build"
+  }
+}
