@@ -1,6 +1,15 @@
+node_modules/
+dist/
+web/dist/
+server/data/db.json
+server/data/events.jsonl
+server/data/uploads/
+server/data/media/
+*.log
 .env
 .env.*
 !.env.example
+
 *.pem
 *.key
 *.p12
@@ -12,7 +21,6 @@ secrets.*
 credentials*.json
 .npmrc
 .pypirc
-node_modules/
 __pycache__/
 .venv/
 venv/

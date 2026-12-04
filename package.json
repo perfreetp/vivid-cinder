@@ -1,0 +1,21 @@
+{
+  "name": "tcm-museum-ar-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中医药博物馆 AR 识药导览（React + Three.js + 本地模拟接口）",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspace web",
+    "start": "npm start --workspace server",
+    "dev": "node scripts/dev.mjs",
+    "smoke": "node server/scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

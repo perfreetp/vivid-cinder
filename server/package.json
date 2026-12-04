@@ -1,0 +1,13 @@
+{
+  "name": "tcm-ar-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
