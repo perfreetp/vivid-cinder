@@ -1,0 +1,23 @@
+{
+  "name": "herb-survey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中医药文化普查队药材采集与识药记录系统（离线优先）",
+  "workspaces": [
+    "server",
+    "client",
+    "e2e"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test:server": "npm test -w server",
+    "test:e2e": "npm run build -w client && npm run test:e2e -w e2e -- --config=./playwright.config.js",
+    "test": "npm run test:server && npm run test:e2e"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
