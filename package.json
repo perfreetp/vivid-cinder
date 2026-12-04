@@ -1,0 +1,24 @@
+{
+  "name": "pes-field-declaration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "电力现货申报现场抄录系统（Vue3 + Workbox + IndexedDB，含本地模拟同步服务）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/server.js",
+    "start": "vite build && node server/server.js"
+  },
+  "dependencies": {
+    "pinia": "^2.3.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^0.21.2"
+  }
+}
