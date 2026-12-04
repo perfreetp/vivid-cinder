@@ -16,3 +16,9 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本项目产物
+dist/
+server/data/
+server/uploads/
+*.local
