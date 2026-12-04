@@ -1,0 +1,15 @@
+{
+  "name": "forest-fire-scheduler-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "森林防火巡护值守排程系统 - 本地模拟接口服务",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

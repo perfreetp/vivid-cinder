@@ -1,0 +1,10 @@
+{
+  "name": "forest-fire-scheduler",
+  "private": true,
+  "description": "森林防火巡护值守排程系统（React + TanStack Query + 本地模拟接口服务）",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev"
+  }
+}
