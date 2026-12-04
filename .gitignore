@@ -16,3 +16,12 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本项目运行产物
+web/dist/
+web/dev-dist/
+server/data/
+server/uploads/
+*.log
+npm-debug.log*
+

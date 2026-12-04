@@ -1,0 +1,21 @@
+{
+  "name": "moceshu-brand-catalog-field-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "品牌画册外勤采编离线录入同步系统（React + Workbox + IndexedDB + Node/SQLite）",
+  "scripts": {
+    "install:web": "npm install --prefix web",
+    "build:web": "npm run build --prefix web",
+    "dev:web": "npm run dev --prefix web",
+    "start": "node server/server.js",
+    "seed": "node server/seed.js --force",
+    "smoke": "node server/smoke-test.mjs",
+    "verify:check": "node web/scripts/verify-check.mjs",
+    "e2e": "node web/scripts/e2e-browser.mjs",
+    "shots": "node web/scripts/shot.mjs",
+    "gen:icons": "node web/scripts/gen-icons.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
